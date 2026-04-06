@@ -1,0 +1,26 @@
+
+<!DOCTYPE html>
+<html>
+<head><title>Bedrock Agent Chat</title></head>
+<body>
+<h2>Bedrock Agent Chat</h2>
+<div id="chat"></div>
+<input id="input" placeholder="Type message" />
+<button onclick="send()">Send</button>
+<script>
+const sessionId = "demo-session-1";
+async function send() {
+  let msg = document.getElementById('input').value;
+  document.getElementById('input').value = '';
+  const res = await fetch('http://localhost:8000/chat', {
+    method: 'POST',
+    headers: {'Content-Type':'application/json'},
+    body: JSON.stringify({session_id: sessionId, message: msg})
+  });
+  const data = await res.json();
+  document.getElementById('chat').innerHTML += `<p><b>You:</b> ${msg}</p>`;
+  document.getElementById('chat').innerHTML += `<p><b>Agent:</b> ${data.response}</p>`;
+}
+</script>
+</body>
+</html>
